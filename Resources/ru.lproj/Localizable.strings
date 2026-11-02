@@ -1022,3 +1022,4 @@
 "BetterWispr can’t read the audio in “%@”. Choose an %@ file." = "BetterWispr не может прочитать звук в «%1$@». Выберите файл %2$@.";
 "“%@” has no audio track. Choose an %@ file." = "В «%1$@» нет звуковой дорожки. Выберите файл %2$@.";
 "transcribe.button" = "Расшифровать";
+"⇧ + Right ⌘" = "⇧ + правый ⌘";

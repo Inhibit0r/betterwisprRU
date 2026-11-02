@@ -116,7 +116,7 @@ private struct MenuContents: View {
             openDashboard()
         } label: {
             Text("Settings…")
-            Text(verbatim: "⇧⌘") // Fork: the SettingsChord; a menu can't show a modifier-only key equivalent.
+            Text("⇧ + Right ⌘") // Fork: the SettingsChord; a menu can't show a modifier-only key equivalent.
         }
         if let version = model.updater.pendingVersion {
             Button("Install BetterWispr \(version)…") { model.updater.installUpdate() }

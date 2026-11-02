@@ -166,15 +166,17 @@ Customize → Position → «Capsule position»: над указателем м�
 Текущий орб (Prismatic Field):
 <https://lersent001.github.io/orb/#effect=orb-glass-liquid&style=spectrum&glass=1&state=thinking&activation=0.22&transition=0.65&preview=scene&text=Thinking...&speed=1.8&idleSpeed=0.48600000000000004&radius=0.72&contourDeform=0.03&idleContourDeform=0.009&zoom=0.46&idleZoom=0.4232&warp=4.4&idleWarp=1.9360000000000002&ridgeAmt=0.72&idleRidgeAmt=0.2736&sharp=2.2&idleSharp=2.2&bandDensity=2&idleBandDensity=2&metalDepth=0.25&idleMetalDepth=0.25&metalRoughness=0.22&idleMetalRoughness=0.22&chromaticShift=0.42&idleChromaticShift=0.42&metalScale=0.77&metalStretch=0.23&idleMetalStretch=0.23&metalAngle=65&metalOffset=0&metalPhase=0&metalEvolution=1&idleMetalEvolution=1&particleDensity=0.72&ribbonCount=5&ribbonWidth=0.42&idleRibbonWidth=0.42&ribbonTwist=1.25&idleRibbonTwist=1.25&ribbonFold=0.55&idleRibbonFold=0.55&ribbonBreath=0.3&idleRibbonBreath=0.3&particleSize=1.2&particleBloom=0.7&shade=0.06&idleShade=0.06&exposure=1.5&idleExposure=0.9299999999999999&sheen=0.26&gloss=0.24&glassOpacity=0.4&shellMidAlpha=0.18&shellEdgeAlpha=0.18&edgeSoftness=0.005&edgeGlow=0&idleEdgeGlow=0&colorA=%23FFFFFF&idleColorA=%23B4BBC2&colorB=%231677FF&idleColorB=%23285D8F&colorC=%23F249A0&idleColorC=%2391506F&colorD=%2335E6B2&idleColorD=%233F8873&highlightColor=%23FFFFFF&idleHighlightColor=%23D8DDE1&shellInner=%23FFFFFF&shellMid=%2366E8FF&shellEdge=%23D26CFF&sheenColor=%23EAF4FF&specColor=%23DCEAFF&canvasColor=%2303040A&glowColor=%231677FF&idleGlowColor=%23386789>
 
-## Умолчания форка и ⇧⌘
+## Умолчания форка и ⇧ + правый ⌘
 
 `App/ForkDefaults.swift`: при первом запуске (только пока онбординг не пройден, чтобы не трогать
 настройки существующих пользователей) диктовка ставится на правый Command, плавающая капсула в покое
 выключается (строка меню её заменяет); капсула при диктовке — над курсором (`CapsulePlacement`).
 Умолчания `AppSettings` upstream не тронуты — его тесты и слияния остаются чистыми.
 
-Shift+Command, нажатые вместе и отпущенные без другой клавиши, открывают «Настройки» (`SettingsChord`;
-⇧⌘T и прочие команды не срабатывают). Если правый Command нажат первым и успел начать диктовку, она
+Shift + правый Command, нажатые вместе и отпущенные без другой клавиши, открывают «Настройки»
+(`SettingsChord`). Левый Command не считается (⇧⌘4 и другие системные сочетания не отдают приложению свою
+клавишу), как и ⇧⌘T и прочие команды; если к ⇧⌘ присоединилась ещё клавиша (⌥⇧⌘…), сочетание не сработает,
+пока не отпущены все модификаторы. Если правый Command нажат первым и успел начать диктовку, она
 тихо сбрасывается. Нужен Универсальный доступ, как и для диктовки на модификаторе.
 
 ## Русский интерфейс

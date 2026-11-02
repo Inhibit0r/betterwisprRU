@@ -20,16 +20,23 @@ import SwiftUI
     }
 }
 
-/// Fork: Shift+Command pressed together and released with no other key opens Settings. Commands like ⇧⌘T press a
-/// key in between, so they never count. If Right Command dictation started on the way into the chord, it is
-/// dropped silently. Global monitors need Accessibility, which modifier-key dictation already asks for.
+/// Fork: Shift + Right Command pressed together and released with no other key opens Settings. Left Command never
+/// counts (⇧⌘4 and other system shortcuts keep their key from us), nor do commands like ⇧⌘T that press a key in
+/// between. If Right Command dictation started on the way into the chord, it is dropped silently. Global monitors
+/// need Accessibility, which modifier-key dictation already asks for.
 @MainActor final class SettingsChord {
     static let openSettings = Notification.Name("fork.openSettings")
     private static let modifiers: NSEvent.ModifierFlags = [.control, .option, .shift, .command, .function]
 
+    // Device-dependent bits of the modifier flags (IOKit NX_DEVICELCMDKEYMASK / NX_DEVICERCMDKEYMASK).
+    private static let leftCommand: UInt = 0x08, rightCommand: UInt = 0x10
+
     private let model: AppModel
     private var monitors: [Any] = []
     private var armed = false
+    /// Another key or modifier joined: nothing counts until every modifier is up, so ⌥⇧⌘ released Option first
+    /// does not arm on the way out.
+    private var spoiled = false
     private var dictationBefore = false
 
     init(model: AppModel) {
@@ -44,16 +51,23 @@ import SwiftUI
     isolated deinit { monitors.forEach(NSEvent.removeMonitor) }
 
     func handle(_ event: NSEvent) {
-        guard event.type == .flagsChanged else { armed = false; return }
         let held = event.modifierFlags.intersection(Self.modifiers)
-        if held.isEmpty {
-            if armed { fire() }
+        guard event.type == .flagsChanged else {
+            if !held.isEmpty { spoiled = true }
             armed = false
-        } else if held == [.shift, .command] {
+            return
+        }
+        let device = event.modifierFlags.rawValue
+        let rightCommandOnly = device & Self.rightCommand != 0 && device & Self.leftCommand == 0
+        if held.isEmpty {
+            if armed, !spoiled { fire() }
+            armed = false
+            spoiled = false
+        } else if held == [.shift, .command], rightCommandOnly {
             // Right Command pressed first starts dictation a moment before Shift joins; that one belongs to the chord.
-            if !armed { dictationBefore = model.isBusy && model.recordingDuration >= 1 }
-            armed = true
-        } else if !held.isSubset(of: [.shift, .command]) {
+            if !armed, !spoiled { dictationBefore = model.isBusy && model.recordingDuration >= 1; armed = true }
+        } else if !held.isSubset(of: [.shift, .command]) || (held.contains(.command) && !rightCommandOnly) {
+            spoiled = true
             armed = false
         }
     }
