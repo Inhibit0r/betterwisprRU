@@ -116,7 +116,15 @@ final class CapsuleController {
     }
 
     func update() {
-        if model.showsCapsule { show() } else { panel.orderOut(nil) }
+        // Fork: hidden by transparency, not orderOut. An ordered-out panel stops joining Spaces and comes back on the
+        // desktop it last sat on; upstream never hits this because its resting capsule is on by default.
+        if model.showsCapsule { show() } else { setHidden(true) }
+    }
+
+    private func setHidden(_ hidden: Bool) {
+        panel.alphaValue = hidden ? 0 : 1
+        panel.ignoresMouseEvents = hidden
+        panel.orderFrontRegardless()
     }
 
     private func observeMeetings() {
@@ -134,7 +142,7 @@ final class CapsuleController {
 
     func show() {
         reposition()
-        panel.orderFrontRegardless()
+        setHidden(false)
     }
 
     @objc private func reposition() {
